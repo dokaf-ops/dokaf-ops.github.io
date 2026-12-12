@@ -3,34 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Writing</title>
+<title>Writing &amp; Notes - Derek Okafor</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav>
 <a href="index.html">Home</a>
-<a href="#about">About</a>
+<a href="about.html">About</a>
+<a href="index.html#work">Work</a>
 <a href="writing.html">Writing</a>
-<a href="https://github.com/dokaf-ops/gpu-cluster-notes">Projects</a>
-<a href="#contact">Contact</a>
+<a href="https://github.com/dokaf-ops/gpu-cluster-notes">gpu-cluster-notes</a>
+<a href="index.html#contact">Contact</a>
 </nav>
 <main>
-<h1>Writing</h1>
+<h1>Practitioner Notes &amp; Runbooks</h1>
 <ul>
-<li>
-<strong>A GPU can pass health checks and still vanish under load</strong>
-<time datetime="2026-10-18">2026-10-18</time>
-<p>Analysis of DCGM, NVLink, PCIe and fabric-counter check order during load.</p>
-</li>
-<li>
-<strong>Four used A6000s in a closet</strong>
-<time datetime="2026-10-31">2026-10-31</time>
-<p>Managing heat, power, fan control and limitations in a closet setup.</p>
-</li>
 <li>
 <a href="writing/failure-bundle.html"><strong>The first failure bundle I collect</strong></a>
 <time datetime="2026-11-08">2026-11-08</time>
-<p>Checklist covering timestamps, node identity, DCGM output, dmesg, fabric state and scheduler context.</p>
+<p>Initial evidence collection checklist when a node drops out of a job: timestamps, DCGM counters, dmesg, fabric state, and scheduler context.</p>
+</li>
+<li>
+<a href="https://github.com/dokaf-ops/gpu-cluster-notes/blob/main/nccl-timeout-pattern.md"><strong>NCCL timeout and collective hang triage</strong></a>
+<p>Runbook for diagnosing collective communication hangs, differentiating fabric packet drops from slow ranks, and isolating failing hosts.</p>
+</li>
+<li>
+<a href="https://github.com/dokaf-ops/gpu-cluster-notes/blob/main/pcie-link-check.md"><strong>PCIe link width and speed triage</strong></a>
+<p>Detecting and isolating PCIe bus degradation (Gen speed drops and lane narrowing) that silently degrades multi-GPU throughput.</p>
+</li>
+<li>
+<a href="https://github.com/dokaf-ops/gpu-cluster-notes/blob/main/xid-ecc-drain.md"><strong>GPU XID errors and uncorrectable ECC memory triage</strong></a>
+<p>Triage workflow for NVIDIA XID events, uncorrectable ECC memory errors, GPU reset handling, and automated drain conditions.</p>
+</li>
+<li>
+<a href="https://github.com/dokaf-ops/gpu-cluster-notes/blob/main/drain-checklist.md"><strong>Node drain and requeue checklist</strong></a>
+<p>Systematic procedure for taking degraded nodes out of rotation in Slurm and Kubernetes, isolating faults, and safely requeuing.</p>
 </li>
 </ul>
 </main>

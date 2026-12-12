@@ -3,44 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Derek Okafor</title>
+<title>Derek Okafor - GPU Cluster Infrastructure</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav>
 <a href="#about">About</a>
-<a href="writing.html">Writing</a>
-<a href="https://github.com/dokaf-ops/gpu-cluster-notes">Projects</a>
+<a href="#work">Work</a>
+<a href="#writing">Notes</a>
+<a href="https://github.com/dokaf-ops/gpu-cluster-notes">gpu-cluster-notes</a>
 <a href="#contact">Contact</a>
 </nav>
 
 <section id="about">
 <h1>Derek Okafor</h1>
-  <p>Freelance GPU-cluster and data-center infrastructure engineer based in Herndon, VA (DC metro), open to contract and full-time work. Multi-node training cluster bring-up, NCCL and fabric troubleshooting, timeout and straggler analysis, DC operations and SRE, runbooks - <a href="mailto:derekokafor1@gmail.com">derekokafor1@gmail.com</>p>
-<p>I am a cluster reliability engineer based in Ashburn, Virginia. I grew up in Northern Virginia and never really left. I studied Network Engineering at Northern Virginia Community College. My first real job was NOC work at a regional ISP in Herndon. After that I moved to a colocation facility in Sterling, doing hands-on infrastructure. Eventually I ended up in Ashburn, working in data centers. On-call rotations, racking hardware, tracing cable paths, chasing down failures at 2am.</p>
-<p>Right now I am on contract doing GPU cluster reliability. The work is distributed systems, networking, infrastructure, failure analysis and practical tooling. I keep clusters running. When a node drops out of a training job, I get paged. I know the fabric, the orchestration layer, the failure patterns.</p>
-<p>At home I have four used A6000s in a closet. That is my homelab. I tinker when I can, which is not often. I have a two-year-old, and between the kid and on-call, the window for side projects is small.</p>
-<p>Languages: English, Spanish, French, Arabic.</p>
-<p>Skills and Tools: Linux, Kubernetes, Slurm, Python, Bash, Go, Ansible, Terraform, Prometheus, Grafana, DCGM, NCCL, InfiniBand, RDMA.</p>
+<p>Freelance GPU-cluster and data-center infrastructure engineer based in Herndon, VA (DC metro).</p>
+<p>I focus on distributed training infrastructure reliability: keeping multi-node GPU clusters operational, diagnosing fabric hangs, triaging node failures, and writing practical operational runbooks.</p>
+<p><strong>Stack &amp; Tools:</strong> Linux, Slurm, Kubernetes, InfiniBand, RDMA, NCCL, DCGM, Python, Bash, Go, Ansible, Prometheus, Grafana.</p>
+<p><strong>Languages:</strong> English, Spanish, French, Arabic.</p>
+</section>
+
+<section id="work">
+<h2>What I Work On</h2>
+<ul>
+<li><strong>Multi-node training cluster bring-up:</strong> Fabric topology verification, host validation, orchestrator setup, and distributed workload readiness.</li>
+<li><strong>NCCL and fabric troubleshooting:</strong> Collective timeout analysis, ring/tree hangs, link flaps, and straggler identification.</li>
+<li><strong>Node failure triage and drain/requeue practice:</strong> Diagnosing GPU fallen off bus, XID errors, uncorrectable ECC memory events, PCIe link degradation, and managing cordon/drain policies.</li>
+<li><strong>Operational runbooks &amp; tooling:</strong> Practical triage scripts, automated evidence collection bundles, and systematic recovery checklists.</li>
+</ul>
+<p>Open-source tooling and operational checklists are maintained in the <a href="https://github.com/dokaf-ops/gpu-cluster-notes">gpu-cluster-notes</a> repository.</p>
 </section>
 
 <section id="writing">
-<h2>Writing</h2>
+<h2>Practitioner Notes &amp; Runbooks</h2>
 <ul>
-<li><a href="writing/gpu-health-checks.html">A GPU can pass health checks and still vanish under load</a> (2026-10-18)</li>
-<li><a href="writing/a6000s-closet.html">Four used A6000s in a closet</a> (2026-10-31)</li>
-<li><a href="writing/failure-bundle.html">The first failure bundle I collect</a> (2026-11-08)</li>
+<li>
+<a href="writing/failure-bundle.html"><strong>The first failure bundle I collect</strong></a>
+<span class="post-date">(2026-11-08)</span>
+<p>Initial evidence collection checklist when a node drops out of a job: timestamps, DCGM counters, dmesg, fabric state, and scheduler context.</p>
+</li>
+<li>
+<a href="https://github.com/dokaf-ops/gpu-cluster-notes/blob/main/nccl-timeout-pattern.md"><strong>NCCL timeout and collective hang triage</strong></a>
+<p>Runbook for diagnosing collective communication hangs, differentiating fabric packet drops from slow ranks, and isolating failing hosts.</p>
+</li>
+<li>
+<a href="https://github.com/dokaf-ops/gpu-cluster-notes/blob/main/pcie-link-check.md"><strong>PCIe link width and speed triage</strong></a>
+<p>Detecting and isolating PCIe bus degradation (Gen speed drops and lane narrowing) that silently degrades multi-GPU throughput.</p>
+</li>
+<li>
+<a href="https://github.com/dokaf-ops/gpu-cluster-notes/blob/main/xid-ecc-drain.md"><strong>GPU XID errors and uncorrectable ECC memory triage</strong></a>
+<p>Triage workflow for NVIDIA XID events, uncorrectable ECC memory errors, GPU reset handling, and automated drain conditions.</p>
+</li>
+<li>
+<a href="https://github.com/dokaf-ops/gpu-cluster-notes/blob/main/drain-checklist.md"><strong>Node drain and requeue checklist</strong></a>
+<p>Systematic procedure for taking degraded nodes out of rotation in Slurm and Kubernetes, isolating faults, and safely requeuing.</p>
+</li>
 </ul>
 </section>
 
 <section id="contact">
 <h2>Contact</h2>
+<p>Direct email: <a href="mailto:derekokafor1@gmail.com">derekokafor1@gmail.com</a></p>
 <ul>
-<li>Email: <a href="mailto:derekokafor1@gmail.com">derekokafor1@gmail.com</a></li>
-<li><a href="https://www.linkedin.com/in/derek-okafor-2475b844a/">LinkedIn</a></li>
-<li><a href="https://news.ycombinator.com/user?id=dokaf-ops">Hacker News</a></li>
-<li><a href="https://github.com/dokaf-ops">GitHub</a></li>
-<li><a href="https://github.com/dokaf-ops/gpu-cluster-notes">GPU Cluster Notes</a></li>
+<li>GitHub: <a href="https://github.com/dokaf-ops">github.com/dokaf-ops</a></li>
+<li>Notes Repository: <a href="https://github.com/dokaf-ops/gpu-cluster-notes">github.com/dokaf-ops/gpu-cluster-notes</a></li>
+<li>LinkedIn: <a href="https://www.linkedin.com/in/derek-okafor-2475b844a/">LinkedIn</a></li>
+<li>Hacker News: <a href="https://news.ycombinator.com/user?id=dokaf-ops">Hacker News</a></li>
 </ul>
 </section>
 </body>
